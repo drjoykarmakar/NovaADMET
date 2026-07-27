@@ -1,0 +1,22 @@
+version: 1
+required_columns:
+  - compound_id
+  - smiles
+  - endpoint
+  - value
+  - unit
+optional_columns:
+  - relation
+  - assay_id
+  - assay_type
+  - species
+  - matrix
+  - pH
+  - temperature_c
+  - source
+  - measured_at
+validation:
+  reject_invalid_smiles: true
+  preserve_censored_values: true
+  require_unit_mapping: true
+  duplicate_policy: aggregate_with_provenance

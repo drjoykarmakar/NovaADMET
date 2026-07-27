@@ -1,0 +1,31 @@
+endpoints:
+  - id: herg
+    display_name: hERG inhibition
+    task: classification
+    adverse_class: 1
+    threshold: 10.0
+    unit: uM
+    description: Binary risk model for hERG inhibition. Thresholds must be assay-specific.
+    metrics: [roc_auc, pr_auc, balanced_accuracy, brier_score]
+  - id: cyp3a4
+    display_name: CYP3A4 inhibition
+    task: classification
+    adverse_class: 1
+    threshold: 10.0
+    unit: uM
+    description: Screening risk for CYP3A4 inhibition.
+    metrics: [roc_auc, pr_auc, balanced_accuracy, brier_score]
+  - id: microsomal_clint
+    display_name: Human microsomal intrinsic clearance
+    task: regression
+    transform: log10
+    unit: uL/min/mg
+    description: Regression model for intrinsic clearance.
+    metrics: [mae, rmse, r2, spearman]
+  - id: solubility
+    display_name: Aqueous solubility
+    task: regression
+    transform: log10
+    unit: uM
+    description: Regression model for assay-normalized aqueous solubility.
+    metrics: [mae, rmse, r2, spearman]
